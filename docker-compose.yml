@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3006:3006"
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=production
+      - PORT=3006
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3006/api/contact"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

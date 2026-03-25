@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx:*)"
+      "Bash(npx:*)",
+      "Bash(python3 \"C:\\\\Users\\\\adnan\\\\.claude\\\\plugins\\\\marketplaces\\\\ui-ux-pro-max-skill\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"portfolio technical lead solutions architect consulting\" --design-system -p \"Adnan Qureshi Portfolio\")",
+      "Bash(python \"C:\\\\Users\\\\adnan\\\\.claude\\\\plugins\\\\marketplaces\\\\ui-ux-pro-max-skill\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"portfolio technical lead solutions architect consulting\" --design-system -p \"Adnan Qureshi Portfolio\")",
+      "Bash(python \"C:\\\\Users\\\\adnan\\\\.claude\\\\plugins\\\\marketplaces\\\\ui-ux-pro-max-skill\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"portfolio technical lead solutions architect\" --design-system -p \"Adnan Portfolio\" -f markdown)",
+      "Bash(npm run:*)",
+      "Bash(npm install:*)",
+      "Bash(npm add:*)"
     ]
   }
 }
