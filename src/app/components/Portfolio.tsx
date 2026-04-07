@@ -128,7 +128,7 @@ function Hero() {
   return (
     <section id="about" className="mesh-bg" style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: 80, paddingBottom: 60 }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px", width: "100%" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 60, alignItems: "center" }}>
+        <div className="hero-grid">
 
           {/* LEFT — text, centered vertically with avatar */}
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
@@ -148,7 +148,7 @@ function Hero() {
               With 5+ years leading engineering teams and architecting cloud infrastructure, I turn complex
               technical challenges into clean, scalable solutions — fast.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 40 }}>
+            <div className="grid-pillars">
               {pillars.map((p) => (
                 <div key={p.label} style={{ display: "flex", alignItems: "flex-start", gap: 12, background: "rgba(99,102,241,0.05)", border: "1px solid rgba(99,102,241,0.15)", borderRadius: 12, padding: "14px 16px", transition: "all 0.3s ease" }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(99,102,241,0.4)"; (e.currentTarget as HTMLDivElement).style.background = "rgba(99,102,241,0.1)"; }}
@@ -169,7 +169,7 @@ function Hero() {
           </div>
 
           {/* RIGHT — avatar, vertically centered via grid alignItems */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative" }}>
+          <div className="hero-image-col" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative" }}>
             {/* Glow */}
             <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,0.22) 0%, rgba(34,197,94,0.08) 55%, transparent 75%)", filter: "blur(48px)", pointerEvents: "none" }} />
             <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 380 }}>
@@ -210,7 +210,7 @@ function ImpactMetrics() {
   return (
     <section ref={ref} style={{ padding: "80px 0", background: "var(--bg-card)", borderTop: "1px solid rgba(99,102,241,0.1)", borderBottom: "1px solid rgba(99,102,241,0.1)" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+        <div className="grid-4col">
           {metrics.map((m) => <MetricItem key={m.label} {...m} start={inView} />)}
         </div>
       </div>
@@ -251,7 +251,7 @@ function Services() {
           <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#E2E8F0", marginBottom: 16 }}>Services & <span className="gradient-text">Expertise</span></h2>
           <p style={{ fontSize: 17, color: "#64748b", maxWidth: 520, margin: "0 auto" }}>From architecture to deployment, I handle the full technical stack so you can focus on your business.</p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+        <div className="grid-3col">
           {services.map((s) => <ServiceCard key={s.title} {...s} />)}
         </div>
       </div>
@@ -287,7 +287,7 @@ function Experience() {
           <div className="section-label" style={{ justifyContent: "center", marginBottom: 16 }}>Career</div>
           <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#E2E8F0" }}>Work <span className="gradient-text">Experience</span></h2>
         </div>
-        <div style={{ position: "relative", paddingLeft: 32 }}>
+        <div className="timeline-wrap" style={{ position: "relative" }}>
           <div className="timeline-line" />
           <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
             {jobs.map((j, i) => <ExperienceItem key={i} {...j} />)}
@@ -334,7 +334,7 @@ function Skills() {
           <div className="section-label" style={{ justifyContent: "center", marginBottom: 16 }}>Tech Stack</div>
           <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#E2E8F0" }}>Skills & <span className="gradient-text">Technologies</span></h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }}>
+        <div className="grid-2col">
           {categories.map((cat) => (
             <div key={cat.title} className="card" style={{ padding: 28 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
@@ -367,7 +367,7 @@ function Projects() {
           <div className="section-label" style={{ justifyContent: "center", marginBottom: 16 }}>Portfolio</div>
           <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#E2E8F0" }}>Featured <span className="gradient-text">Projects</span></h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }}>
+        <div className="grid-2col">
           {projects.map((p) => <ProjectCard key={p.title} {...p} />)}
         </div>
       </div>
@@ -406,7 +406,7 @@ function ConsultingCTA() {
           <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#E2E8F0", marginBottom: 16 }}>Work With Me <span className="gradient-text">Directly</span></h2>
           <p style={{ fontSize: 17, color: "#64748b", maxWidth: 520, margin: "0 auto" }}>No agencies, no middlemen. You get me — senior engineer with production experience across 12+ industries.</p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginBottom: 48 }}>
+        <div className="grid-3col" style={{ marginBottom: 48 }}>
           {offers.map((o) => (
             <div key={o.title} className="card" style={{ padding: 28, textAlign: "center" }}>
               <h3 style={{ fontSize: 16, fontWeight: 700, color: "#E2E8F0", marginBottom: 12 }}>{o.title}</h3>
@@ -469,7 +469,7 @@ function Contact() {
           <p style={{ fontSize: 17, color: "#64748b", maxWidth: 480, margin: "0 auto" }}>Have a project in mind? Want to cut your cloud bill? Let&apos;s talk.</p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 48, alignItems: "start" }}>
+        <div className="grid-contact">
           {/* Left */}
           <div>
             <h3 style={{ fontSize: 18, fontWeight: 700, color: "#E2E8F0", marginBottom: 24 }}>Contact Details</h3>
@@ -552,7 +552,7 @@ function ContactRow({ href, icon, label, value, accent, green }: { href: string;
 function Footer() {
   return (
     <footer style={{ background: "var(--bg-card)", borderTop: "1px solid rgba(99,102,241,0.1)", padding: "40px 24px" }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+      <div className="footer-inner" style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
         <div>
           <span style={{ fontSize: 18, fontWeight: 700, background: "linear-gradient(135deg,#6366F1,#22C55E)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Adnan Qureshi</span>
           <div style={{ fontSize: 13, color: "#64748b", marginTop: 4 }}>Technical Lead · Solutions Architect</div>
